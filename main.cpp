@@ -1,40 +1,45 @@
 #include <iostream>
-#include <string>
 #include <vector>
-#include <algorithm>
 #include <unordered_map>
 
 using namespace std;
 
+    //1rst code --> KO <alogrimth> nen ko xai dc sort
+// long long firstNonRepeating(const vector<long long> &arr) {
+//     bool c=false;
+//     unordered_map<long long, int> m;
+//     for (long long i : arr) m[i]++;
+//
+//     vector<pair<long long, int>> v(m.begin(), m.end());
+//
+//     sort(v.begin(), v.end(),[](const pair<long long, int> &a, const pair<long long, int> &b) {
+//         return ((a.second < b.second) || ((a.second == b.second) && (a.first < b.first))); // Vde o ve ben phai "Hoac"
+//     });
+//
+//     if ((v.begin()) -> second == 1) return v.begin()->first;
+//     return -1;
+//
+// }
 
-vector<pair<char,int>> countFrequency(const string &s) { // Đoạn viết code
-    //Quá trình:
-        //B1: Đếm nhanh bằng Unordered_map (aka "Bảng băm" trong C++)
-        //B2: "Đổ" dữ liệu đếm được từ Unorder_map qua vector<pair<>>
-        //B3: Sort cái vector<pair<>> theo thứ tự cần thiết
+    //2nd code
+long long firstNonRepeating(const vector<long long> &arr) {
+    unordered_map<long long, int> m;
+    for (long long i : arr) m[i]++; // "Bam" dlieu vao voi map
 
+    for (long long i : arr)
+        if (m[i] == 1) return i;
 
-    unordered_map<char, int> m;
-    for (char ch:s) m[ch]++; //B1
-
-    vector<pair<char,int>> res(m.begin(), m.end()); //B2
-
-    //B3
-    sort(res.begin(), res.end(),[](const pair<char,int> &a, const pair<char,int> &b) {
-        return ((a.second > b.second) || (a.second == b.second && a.first < b.first)); //Ss tần số, rồi tới thứ tự ASCII nếu cùng tần số
-    });
-
-    return res;
+    return -1;
 }
 
+
 int main() {
-    string s;
-    getline(cin, s);
+    int n;
+    cin >> n;
 
-    vector<pair<char,int>> result = countFrequency(s);
-    for (auto &p : result) {
-        cout << p.first << " " << p.second << "\n";
-    }
+    vector<long long> arr(n);
+    for (int i = 0; i < n; i++) cin >> arr[i];
 
+    cout << firstNonRepeating(arr) << endl;
     return 0;
 }
